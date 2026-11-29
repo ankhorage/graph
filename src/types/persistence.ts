@@ -34,7 +34,20 @@ export interface StoredGraph extends Graph<GraphStorageData, GraphStorageData> {
 }
 
 /*** An operation capability that a persistence session may expose. */
-export type GraphPersistenceCapability = 'mutate' | 'nodes' | 'traverse';
+export type GraphPersistenceCapability = 'mutate' | 'nodes' | 'snapshots' | 'traverse';
+
+/*** An immutable, complete graph revision identified by a caller-owned stable key. */
+export interface GraphPersistenceStoreSnapshotOperation {
+  readonly kind: 'storeSnapshot';
+  readonly revision: string;
+  readonly graph: StoredGraph;
+}
+
+/*** Restore one complete immutable graph revision by its stable key. */
+export interface GraphPersistenceLoadSnapshotOperation {
+  readonly kind: 'loadSnapshot';
+  readonly revision: string;
+}
 
 /*** One change within an atomic graph mutation. */
 export type GraphPersistenceMutation =
@@ -77,6 +90,8 @@ export interface GraphPersistenceTraversalOperation {
 export type GraphPersistenceOperation =
   | GraphPersistenceMutationOperation
   | GraphPersistenceNodesOperation
+  | GraphPersistenceStoreSnapshotOperation
+  | GraphPersistenceLoadSnapshotOperation
   | GraphPersistenceTraversalOperation;
 
 /***
@@ -93,6 +108,12 @@ export interface GraphPersistenceMutationResult {
 export interface GraphPersistenceNodesResult {
   readonly kind: 'nodes';
   readonly nodes: readonly StoredGraphNode[];
+}
+
+/*** The result of restoring one immutable graph revision, or no result when it is absent. */
+export interface GraphPersistenceSnapshotResult {
+  readonly kind: 'snapshot';
+  readonly graph?: StoredGraph;
 }
 
 /***
@@ -118,6 +139,7 @@ export interface GraphPersistenceUnsupportedResult {
 export type GraphPersistenceResult =
   | GraphPersistenceMutationResult
   | GraphPersistenceNodesResult
+  | GraphPersistenceSnapshotResult
   | GraphPersistenceTraversalResult
   | GraphPersistenceUnsupportedResult;
 

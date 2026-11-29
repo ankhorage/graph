@@ -19,6 +19,15 @@ export function assertGraphPersistenceOperation(
     assertDistinctIdentifiers(operation.nodeIds, 'node IDs');
     return;
   }
+  if (operation.kind === 'storeSnapshot') {
+    assertIdentifier(operation.revision, 'snapshot revision');
+    assertStoredGraph(operation.graph);
+    return;
+  }
+  if (operation.kind === 'loadSnapshot') {
+    assertIdentifier(operation.revision, 'snapshot revision');
+    return;
+  }
   if (operation.kind !== 'traverse')
     throw new Error('Graph persistence operation kind is invalid.');
   assertTraversalOperation(operation);
@@ -52,6 +61,28 @@ function assertStoredGraphEdge(edge: unknown): void {
   assertIdentifier(edge.target, 'edge target');
   assertIdentifier(edge.type, 'edge type');
   assertGraphStorageData(edge.data);
+}
+
+/*** Validate a complete graph snapshot before an adapter makes it visible. */
+function assertStoredGraph(graph: unknown): void {
+  if (!isRecord(graph) || !Array.isArray(graph.nodes) || !Array.isArray(graph.edges))
+    throw new Error('Stored graph snapshot is invalid.');
+  graph.nodes.forEach(assertStoredGraphNode);
+  graph.edges.forEach(assertStoredGraphEdge);
+  const nodeIds = new Set<string>();
+  for (const node of graph.nodes) {
+    if (!isRecord(node) || typeof node.id !== 'string') throw new Error('Stored graph node is invalid.');
+    if (nodeIds.has(node.id)) throw new Error(`Stored graph snapshot node IDs must be unique: ${node.id}.`);
+    nodeIds.add(node.id);
+  }
+  const edgeIds = new Set<string>();
+  for (const edge of graph.edges) {
+    if (!isRecord(edge) || typeof edge.id !== 'string') throw new Error('Stored graph edge is invalid.');
+    if (edgeIds.has(edge.id)) throw new Error(`Stored graph snapshot edge IDs must be unique: ${edge.id}.`);
+    edgeIds.add(edge.id);
+    if (typeof edge.source !== 'string' || typeof edge.target !== 'string' || !nodeIds.has(edge.source) || !nodeIds.has(edge.target))
+      throw new Error('Stored graph snapshot edges must reference included nodes.');
+  }
 }
 
 /*** Validate bounded traversal inputs before provider-specific execution. */
