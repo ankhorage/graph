@@ -49,6 +49,24 @@ test('graph persistence accepts bounded traversals', () => {
   ).not.toThrow();
 });
 
+test('graph persistence accepts complete immutable snapshots', () => {
+  expect(() =>
+    assertGraphPersistenceOperation({
+      kind: 'storeSnapshot',
+      revision: 'github:ankhorage/atlas@abc123',
+      graph: {
+        nodes: [{ id: 'a', labels: ['Repository'], data: { properties: { name: 'atlas' } } }],
+        edges: [
+          { id: 'self', source: 'a', target: 'a', type: 'REFERENCES', data: { properties: {} } },
+        ],
+      },
+    }),
+  ).not.toThrow();
+  expect(() =>
+    assertGraphPersistenceOperation({ kind: 'loadSnapshot', revision: 'revision-1' }),
+  ).not.toThrow();
+});
+
 test('graph persistence rejects non-portable storage values and invalid graph refinements', () => {
   expect(() =>
     assertGraphStorageData({ properties: { invalid: Number.POSITIVE_INFINITY } }),
@@ -95,6 +113,21 @@ test('graph persistence rejects non-portable storage values and invalid graph re
       ],
     }),
   ).toThrow('edge type');
+});
+
+test('graph persistence rejects snapshots with missing edge endpoints', () => {
+  expect(() =>
+    assertGraphPersistenceOperation({
+      kind: 'storeSnapshot',
+      revision: 'revision-1',
+      graph: {
+        nodes: [{ id: 'a', labels: ['Node'], data: { properties: {} } }],
+        edges: [
+          { id: 'edge', source: 'a', target: 'missing', type: 'LINKS', data: { properties: {} } },
+        ],
+      },
+    }),
+  ).toThrow('must reference included nodes');
 });
 
 test('graph persistence rejects ambiguous and unbounded lookup and traversal requests', () => {
