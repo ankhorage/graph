@@ -65,23 +65,53 @@ function assertStoredGraphEdge(edge: unknown): void {
 
 /*** Validate a complete graph snapshot before an adapter makes it visible. */
 function assertStoredGraph(graph: unknown): void {
+  const { nodes, edges } = getStoredGraphCollections(graph);
+  const nodeIds = assertStoredGraphNodes(nodes);
+  assertStoredGraphEdges(edges, nodeIds);
+}
+
+/*** Read the collections required for one complete snapshot. */
+function getStoredGraphCollections(graph: unknown): {
+  readonly edges: readonly unknown[];
+  readonly nodes: readonly unknown[];
+} {
   if (!isRecord(graph) || !Array.isArray(graph.nodes) || !Array.isArray(graph.edges))
     throw new Error('Stored graph snapshot is invalid.');
-  graph.nodes.forEach(assertStoredGraphNode);
-  graph.edges.forEach(assertStoredGraphEdge);
+  return { edges: graph.edges, nodes: graph.nodes };
+}
+
+/*** Validate snapshot nodes and return their stable identities. */
+function assertStoredGraphNodes(nodes: readonly unknown[]): ReadonlySet<string> {
   const nodeIds = new Set<string>();
-  for (const node of graph.nodes) {
-    if (!isRecord(node) || typeof node.id !== 'string') throw new Error('Stored graph node is invalid.');
-    if (nodeIds.has(node.id)) throw new Error(`Stored graph snapshot node IDs must be unique: ${node.id}.`);
+  for (const node of nodes) {
+    assertStoredGraphNode(node);
+    if (!isRecord(node) || typeof node.id !== 'string')
+      throw new Error('Stored graph node is invalid.');
+    if (nodeIds.has(node.id))
+      throw new Error(`Stored graph snapshot node IDs must be unique: ${node.id}.`);
     nodeIds.add(node.id);
   }
+  return nodeIds;
+}
+
+/*** Validate snapshot edges against the complete included node set. */
+function assertStoredGraphEdges(edges: readonly unknown[], nodeIds: ReadonlySet<string>): void {
   const edgeIds = new Set<string>();
-  for (const edge of graph.edges) {
-    if (!isRecord(edge) || typeof edge.id !== 'string') throw new Error('Stored graph edge is invalid.');
-    if (edgeIds.has(edge.id)) throw new Error(`Stored graph snapshot edge IDs must be unique: ${edge.id}.`);
+  for (const edge of edges) {
+    assertStoredGraphEdge(edge);
+    if (!isRecord(edge) || typeof edge.id !== 'string')
+      throw new Error('Stored graph edge is invalid.');
+    if (edgeIds.has(edge.id))
+      throw new Error(`Stored graph snapshot edge IDs must be unique: ${edge.id}.`);
     edgeIds.add(edge.id);
-    if (typeof edge.source !== 'string' || typeof edge.target !== 'string' || !nodeIds.has(edge.source) || !nodeIds.has(edge.target))
+    if (
+      typeof edge.source !== 'string' ||
+      typeof edge.target !== 'string' ||
+      !nodeIds.has(edge.source) ||
+      !nodeIds.has(edge.target)
+    ) {
       throw new Error('Stored graph snapshot edges must reference included nodes.');
+    }
   }
 }
 
