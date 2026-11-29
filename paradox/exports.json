@@ -1,5 +1,73 @@
 [
   {
+    "name": "assertGraphPersistenceOperation",
+    "description": "Reject persistence operations that violate the portable graph storage contract.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "function",
+    "modulePath": "src/features/graph/domain/assertGraphPersistenceOperation.ts",
+    "sourceLocation": {
+      "filePath": "src/features/graph/domain/assertGraphPersistenceOperation.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(operation: unknown)",
+        "parameters": [
+          {
+            "name": "operation",
+            "type": "unknown",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "void",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "assertGraphStorageData",
+    "description": "Reject storage data that cannot round-trip through the portable persistence profile.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "function",
+    "modulePath": "src/features/graph/domain/assertGraphStorageData.ts",
+    "sourceLocation": {
+      "filePath": "src/features/graph/domain/assertGraphStorageData.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(data: unknown)",
+        "parameters": [
+          {
+            "name": "data",
+            "type": "unknown",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "void",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
     "name": "createGraph",
     "description": "Create a deterministic graph and reject ambiguous or dangling identities.",
     "isReadme": false,
@@ -11,8 +79,12 @@
       "line": 5,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
-    "relatedSymbols": ["Graph"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
+    "relatedSymbols": [
+      "Graph"
+    ],
     "signatures": [
       {
         "label": "(input: Graph<NodeData, EdgeData, NodeId, EdgeId>) => Graph<NodeData, EdgeData, NodeId, EdgeId>",
@@ -43,8 +115,14 @@
       "line": 5,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
-    "relatedSymbols": ["Graph", "GraphEdge", "GraphNode"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
+    "relatedSymbols": [
+      "Graph",
+      "GraphEdge",
+      "GraphNode"
+    ],
     "signatures": [
       {
         "label": "(graph: Graph<NodeData, EdgeData, NodeId, EdgeId>, options: { readonly node?: (node: GraphNode<NodeData, NodeId>) => boolean; readonly edge?: (edge: GraphEdge<EdgeData, NodeId, EdgeId>) => boolean; }) => Graph<NodeData, EdgeData, NodeId, EdgeId>",
@@ -81,8 +159,12 @@
       "line": 5,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
-    "relatedSymbols": ["Graph"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
+    "relatedSymbols": [
+      "Graph"
+    ],
     "signatures": [
       {
         "label": "(graph: Graph<NodeData, EdgeData, NodeId, EdgeId>, nodeIds?: readonly NodeId[] | undefined) => readonly NodeId[] | null",
@@ -119,8 +201,12 @@
       "line": 5,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
-    "relatedSymbols": ["Graph"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
+    "relatedSymbols": [
+      "Graph"
+    ],
     "signatures": [
       {
         "label": "(graph: Graph<NodeData, EdgeData, NodeId, EdgeId>) => readonly (readonly NodeId[])[]",
@@ -151,8 +237,12 @@
       "line": 6,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
-    "relatedSymbols": ["Graph"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
+    "relatedSymbols": [
+      "Graph"
+    ],
     "signatures": [
       {
         "label": "(graph: Graph<NodeData, EdgeData, NodeId, EdgeId>) => readonly (readonly NodeId[])[]",
@@ -183,8 +273,12 @@
       "line": 5,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
-    "relatedSymbols": ["Graph"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
+    "relatedSymbols": [
+      "Graph"
+    ],
     "signatures": [
       {
         "label": "(graph: Graph<NodeData, EdgeData, NodeId, EdgeId>, startId: NodeId, options?: { readonly direction?: \"incoming\" | \"outgoing\"; readonly includeStart?: boolean; }) => readonly NodeId[]",
@@ -224,11 +318,16 @@
     "modulePath": "src/types/graph.ts",
     "sourceLocation": {
       "filePath": "src/types/graph.ts",
-      "line": 19,
+      "line": 21,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
-    "relatedSymbols": ["GraphEdge", "GraphNode"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
+    "relatedSymbols": [
+      "GraphEdge",
+      "GraphNode"
+    ],
     "signatures": [],
     "members": [
       {
@@ -257,10 +356,12 @@
     "modulePath": "src/types/graph.ts",
     "sourceLocation": {
       "filePath": "src/types/graph.ts",
-      "line": 8,
+      "line": 9,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
     "relatedSymbols": [],
     "signatures": [],
     "members": [
@@ -291,6 +392,13 @@
         "type": "NodeId",
         "required": true,
         "description": null
+      },
+      {
+        "name": "type",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
       }
     ],
     "structuredRows": []
@@ -307,7 +415,49 @@
       "line": 1,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphJsonObject",
+    "description": "A JSON object that preserves named structured graph data without encoding collisions.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 10,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphJsonValue",
+    "description": "A lossless JSON-compatible value for optional structured graph data.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "unknown",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
     "relatedSymbols": [],
     "signatures": [],
     "members": [],
@@ -325,7 +475,9 @@
       "line": 3,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
     "relatedSymbols": [],
     "signatures": [],
     "members": [
@@ -342,8 +494,789 @@
         "type": "NodeId",
         "required": true,
         "description": null
+      },
+      {
+        "name": "labels",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": false,
+        "description": null
       }
     ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceCapability",
+    "description": "An operation capability that a persistence session may expose.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "unknown",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 37,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceConformanceCase",
+    "description": "One provider-neutral behavior that every persistence adapter must prove. These are executable\nadapter-test requirements, not behavior exercised by this provider-neutral package itself.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 166,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "\"stable-edge-identity\" | \"atomic-rollback\" | \"node-delete-safety\" | \"idempotent-mutation-count\" | \"traversal-inclusion-and-order\" | \"cursor-consistency\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "requirement",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "graphPersistenceConformanceCases",
+    "description": "The small provider-neutral behavioral contract for every graph persistence adapter.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "value",
+    "modulePath": "src/features/graph/domain/graphPersistenceConformanceCases.ts",
+    "sourceLocation": {
+      "filePath": "src/features/graph/domain/graphPersistenceConformanceCases.ts",
+      "line": 4,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": [
+      {
+        "values": {
+          "id": "stable-edge-identity",
+          "requirement": "An existing edge upsert rejects changed source, target, or type."
+        }
+      },
+      {
+        "values": {
+          "id": "atomic-rollback",
+          "requirement": "A failed mutate operation leaves every node and edge unchanged."
+        }
+      },
+      {
+        "values": {
+          "id": "node-delete-safety",
+          "requirement": "Deleting a node with attached edges fails unless the same batch deletes those edges."
+        }
+      },
+      {
+        "values": {
+          "id": "idempotent-mutation-count",
+          "requirement": "Replaying an unchanged mutation succeeds and reports zero state-changing mutations."
+        }
+      },
+      {
+        "values": {
+          "id": "traversal-inclusion-and-order",
+          "requirement": "Traversal pages return unique stable-ID-ordered edges and every referenced endpoint node."
+        }
+      },
+      {
+        "values": {
+          "id": "cursor-consistency",
+          "requirement": "Every traversal page declares whether its cursor is snapshot-consistent or live."
+        }
+      }
+    ]
+  },
+  {
+    "name": "GraphPersistenceLoadSnapshotOperation",
+    "description": "Restore one complete immutable graph revision by its stable key.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 47,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"loadSnapshot\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "revision",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceMutation",
+    "description": "One change within an atomic graph mutation.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "unknown",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 53,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceMutationOperation",
+    "description": "An all-or-nothing ordered sequence of graph mutations. Upserts are idempotent; an edge upsert\nmust not silently change an existing edge's endpoints or type. Deleting a node with attached\nedges must fail unless those edges are deleted by the same batch.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 64,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "GraphPersistenceMutation"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"mutate\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mutations",
+        "kind": "property",
+        "type": "readonly GraphPersistenceMutation[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceMutationResult",
+    "description": "The receipt for a committed atomic mutation. `mutationCount` is the number of individual\nmutations that changed persisted state; replaying an already-applied mutation therefore counts\nas zero.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 102,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"mutated\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "mutationCount",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceNodesOperation",
+    "description": "A direct lookup of durable graph nodes by their stable identifiers.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 70,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"nodes\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nodeIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceNodesResult",
+    "description": "The result of a direct node lookup; unknown identifiers are omitted.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 108,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "StoredGraphNode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"nodes\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nodes",
+        "kind": "property",
+        "type": "readonly StoredGraphNode[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceOperation",
+    "description": "One provider-neutral persistence operation.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "unknown",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 90,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistencePort",
+    "description": "The provider-neutral boundary that opens durable graph persistence sessions.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 158,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "GraphPersistenceSession"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "openAsync",
+        "kind": "method",
+        "type": "() => Promise<GraphPersistenceSession>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceResult",
+    "description": "The result of executing a provider-neutral persistence operation.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "unknown",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 139,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceSession",
+    "description": "A live persistence session with explicit capability discovery and lifecycle. Implementations\nmust commit every `mutate` batch atomically or roll it back entirely; `unsupported` cannot\nrepresent a partial commit.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 151,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "GraphPersistenceCapability",
+      "GraphPersistenceOperation",
+      "GraphPersistenceResult"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "capabilities",
+        "kind": "property",
+        "type": "readonly GraphPersistenceCapability[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "closeAsync",
+        "kind": "method",
+        "type": "() => Promise<void>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "executeAsync",
+        "kind": "method",
+        "type": "(operation: GraphPersistenceOperation) => Promise<GraphPersistenceResult>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceSnapshotResult",
+    "description": "The result of restoring one immutable graph revision, or no result when it is absent.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 114,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "StoredGraph"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "graph",
+        "kind": "property",
+        "type": "StoredGraph",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"snapshot\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceStoreSnapshotOperation",
+    "description": "An immutable, complete graph revision identified by a caller-owned stable key.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 40,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "StoredGraph"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "graph",
+        "kind": "property",
+        "type": "StoredGraph",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"storeSnapshot\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "revision",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "graphPersistenceTraversalLimits",
+    "description": "Portable traversal limits that providers must enforce before issuing graph queries.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "value",
+    "modulePath": "src/features/graph/constants/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/features/graph/constants/persistence.ts",
+      "line": 2,
+      "column": 14
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceTraversalOperation",
+    "description": "A bounded graph traversal request with an opaque provider cursor.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 79,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "GraphTraversalDirection"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cursor",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "direction",
+        "kind": "property",
+        "type": "GraphTraversalDirection",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"traverse\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "maxDepth",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "pageSize",
+        "kind": "property",
+        "type": "number",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "startNodeIds",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "types",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceTraversalResult",
+    "description": "One deterministic bounded traversal page. Edges must be unique and ordered by stable edge ID;\nincluded nodes must cover their endpoints. `cursorConsistency` makes the provider's page-to-page\nconsistency boundary explicit.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 124,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "StoredGraphEdge",
+      "StoredGraphNode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "cursorConsistency",
+        "kind": "property",
+        "type": "\"snapshot\" | \"live\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "edges",
+        "kind": "property",
+        "type": "readonly StoredGraphEdge[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"traversal\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nextCursor",
+        "kind": "property",
+        "type": "string",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "nodes",
+        "kind": "property",
+        "type": "readonly StoredGraphNode[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphPersistenceUnsupportedResult",
+    "description": "The explicit response for an operation whose session capability is genuinely unavailable.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 133,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "GraphPersistenceCapability"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "capability",
+        "kind": "property",
+        "type": "GraphPersistenceCapability",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"unsupported\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphScalar",
+    "description": "A scalar that can be stored and compared natively by a graph provider.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "unknown",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphStorageData",
+    "description": "Native filterable properties and optional structured document data for one stored element.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "GraphJsonObject",
+      "GraphScalar"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "document",
+        "kind": "property",
+        "type": "GraphJsonObject",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "properties",
+        "kind": "property",
+        "type": "Readonly<Record<string, GraphScalar>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "GraphTraversalDirection",
+    "description": "The direction in which a graph traversal expands paths.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "unknown",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 76,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
     "structuredRows": []
   },
   {
@@ -358,8 +1291,12 @@
       "line": 5,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
-    "relatedSymbols": ["Graph"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
+    "relatedSymbols": [
+      "Graph"
+    ],
     "signatures": [
       {
         "label": "(graph: Graph<NodeData, EdgeData, NodeId, EdgeId>) => Graph<NodeData, EdgeData, NodeId, EdgeId>",
@@ -379,6 +1316,146 @@
     "structuredRows": []
   },
   {
+    "name": "StoredGraph",
+    "description": "A persisted graph snapshot represented through the canonical graph model.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 31,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "StoredGraphEdge",
+      "StoredGraphNode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "edges",
+        "kind": "property",
+        "type": "readonly StoredGraphEdge[]",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "nodes",
+        "kind": "property",
+        "type": "readonly StoredGraphNode[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StoredGraphEdge",
+    "description": "A durable directed relationship with a non-empty type.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 26,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "GraphStorageData"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "data",
+        "kind": "property",
+        "type": "import(\"./persistence\").GraphStorageData",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "source",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "target",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "type",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StoredGraphNode",
+    "description": "A durable graph node with a non-empty label set.",
+    "isReadme": false,
+    "examples": [],
+    "kind": "type",
+    "modulePath": "src/types/persistence.ts",
+    "sourceLocation": {
+      "filePath": "src/types/persistence.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/persistence.ts"
+    ],
+    "relatedSymbols": [
+      "GraphStorageData"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "data",
+        "kind": "property",
+        "type": "import(\"./persistence\").GraphStorageData",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "labels",
+        "kind": "property",
+        "type": "readonly [string, ...string[]]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "topologicalSort",
     "description": "Return a deterministic topological node order, or null when the graph is cyclic.",
     "isReadme": false,
@@ -390,8 +1467,12 @@
       "line": 5,
       "column": 1
     },
-    "exportPaths": ["src/graph.ts"],
-    "relatedSymbols": ["Graph"],
+    "exportPaths": [
+      "src/graph.ts"
+    ],
+    "relatedSymbols": [
+      "Graph"
+    ],
     "signatures": [
       {
         "label": "(graph: Graph<NodeData, EdgeData, NodeId, EdgeId>) => readonly NodeId[] | null",

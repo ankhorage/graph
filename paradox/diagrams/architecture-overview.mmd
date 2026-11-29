@@ -2,9 +2,13 @@ graph TD
   package__ankhorage_graph["@ankhorage/graph"]
   entrypoint_src_graph_ts["src/graph.ts"]
   package__ankhorage_graph --> entrypoint_src_graph_ts
+  entrypoint_src_persistence_ts["src/persistence.ts"]
+  package__ankhorage_graph --> entrypoint_src_persistence_ts
   module_examples_basic_usage_graph_ts["examples/basic-usage/graph.ts"]
   package__ankhorage_graph -.-> module_examples_basic_usage_graph_ts
   module_examples_basic_usage_graph_ts --> module_dist_graph_d_ts
+  module_src_features_graph_constants_persistence_ts["src/features/graph/constants/persistence.ts"]
+  package__ankhorage_graph -.-> module_src_features_graph_constants_persistence_ts
   module_src_features_graph_domain_analysis_test_ts["src/features/graph/domain/analysis.test.ts"]
   package__ankhorage_graph -.-> module_src_features_graph_domain_analysis_test_ts
   module_src_features_graph_domain_analysis_test_ts --> module_src_features_graph_domain_createGraph_ts
@@ -12,6 +16,14 @@ graph TD
   module_src_features_graph_domain_analysis_test_ts --> module_src_features_graph_domain_findCyclicComponents_ts
   module_src_features_graph_domain_analysis_test_ts --> module_src_features_graph_domain_findStronglyConnectedComponents_ts
   module_src_features_graph_domain_analysis_test_ts --> module_src_features_graph_domain_topologicalSort_ts
+  module_src_features_graph_domain_assertGraphPersistenceOperation_ts["src/features/graph/domain/assertGraphPersistenceOperation.ts"]
+  package__ankhorage_graph -.-> module_src_features_graph_domain_assertGraphPersistenceOperation_ts
+  module_src_features_graph_domain_assertGraphPersistenceOperation_ts --> module_src_features_graph_constants_persistence_ts
+  module_src_features_graph_domain_assertGraphPersistenceOperation_ts --> module_src_features_graph_domain_assertGraphStorageData_ts
+  module_src_features_graph_domain_assertGraphPersistenceOperation_ts --> module_src_types_persistence_ts
+  module_src_features_graph_domain_assertGraphStorageData_ts["src/features/graph/domain/assertGraphStorageData.ts"]
+  package__ankhorage_graph -.-> module_src_features_graph_domain_assertGraphStorageData_ts
+  module_src_features_graph_domain_assertGraphStorageData_ts --> module_src_types_persistence_ts
   module_src_features_graph_domain_compareGraphIds_ts["src/features/graph/domain/compareGraphIds.ts"]
   package__ankhorage_graph -.-> module_src_features_graph_domain_compareGraphIds_ts
   module_src_features_graph_domain_compareGraphIds_ts --> module_src_types_graph_ts
@@ -43,9 +55,18 @@ graph TD
   package__ankhorage_graph -.-> module_src_features_graph_domain_getReachableNodeIds_ts
   module_src_features_graph_domain_getReachableNodeIds_ts --> module_src_features_graph_domain_compareGraphIds_ts
   module_src_features_graph_domain_getReachableNodeIds_ts --> module_src_types_graph_ts
+  module_src_features_graph_domain_graphPersistenceConformanceCases_ts["src/features/graph/domain/graphPersistenceConformanceCases.ts"]
+  package__ankhorage_graph -.-> module_src_features_graph_domain_graphPersistenceConformanceCases_ts
+  module_src_features_graph_domain_graphPersistenceConformanceCases_ts --> module_src_types_persistence_ts
   module_src_features_graph_domain_numericGraph_test_ts["src/features/graph/domain/numericGraph.test.ts"]
   package__ankhorage_graph -.-> module_src_features_graph_domain_numericGraph_test_ts
   module_src_features_graph_domain_numericGraph_test_ts --> module_src_graph_ts
+  module_src_features_graph_domain_persistence_test_ts["src/features/graph/domain/persistence.test.ts"]
+  package__ankhorage_graph -.-> module_src_features_graph_domain_persistence_test_ts
+  module_src_features_graph_domain_persistence_test_ts --> module_src_features_graph_constants_persistence_ts
+  module_src_features_graph_domain_persistence_test_ts --> module_src_features_graph_domain_assertGraphPersistenceOperation_ts
+  module_src_features_graph_domain_persistence_test_ts --> module_src_features_graph_domain_assertGraphStorageData_ts
+  module_src_features_graph_domain_persistence_test_ts --> module_src_features_graph_domain_graphPersistenceConformanceCases_ts
   module_src_features_graph_domain_reverseGraph_ts["src/features/graph/domain/reverseGraph.ts"]
   package__ankhorage_graph -.-> module_src_features_graph_domain_reverseGraph_ts
   module_src_features_graph_domain_reverseGraph_ts --> module_src_features_graph_domain_createGraph_ts
@@ -61,5 +82,9 @@ graph TD
   module_src_features_graph_domain_traversal_test_ts --> module_src_features_graph_domain_getReachableNodeIds_ts
   module_src_features_graph_domain_traversal_test_ts --> module_src_features_graph_domain_reverseGraph_ts
   module_src_graph_ts["src/graph.ts"]
+  module_src_persistence_ts["src/persistence.ts"]
   module_src_types_graph_ts["src/types/graph.ts"]
   package__ankhorage_graph -.-> module_src_types_graph_ts
+  module_src_types_persistence_ts["src/types/persistence.ts"]
+  package__ankhorage_graph -.-> module_src_types_persistence_ts
+  module_src_types_persistence_ts --> module_src_types_graph_ts

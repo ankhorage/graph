@@ -1,6 +1,9 @@
 graph LR
   module_examples_basic_usage_graph_ts["examples/basic-usage/graph.ts"]
+  module_src_features_graph_constants_persistence_ts["src/features/graph/constants/persistence.ts"]
   module_src_features_graph_domain_analysis_test_ts["src/features/graph/domain/analysis.test.ts"]
+  module_src_features_graph_domain_assertGraphPersistenceOperation_ts["src/features/graph/domain/assertGraphPersistenceOperation.ts"]
+  module_src_features_graph_domain_assertGraphStorageData_ts["src/features/graph/domain/assertGraphStorageData.ts"]
   module_src_features_graph_domain_compareGraphIds_ts["src/features/graph/domain/compareGraphIds.ts"]
   module_src_features_graph_domain_createGraph_test_ts["src/features/graph/domain/createGraph.test.ts"]
   module_src_features_graph_domain_createGraph_ts["src/features/graph/domain/createGraph.ts"]
@@ -9,12 +12,20 @@ graph LR
   module_src_features_graph_domain_findCyclicComponents_ts["src/features/graph/domain/findCyclicComponents.ts"]
   module_src_features_graph_domain_findStronglyConnectedComponents_ts["src/features/graph/domain/findStronglyConnectedComponents.ts"]
   module_src_features_graph_domain_getReachableNodeIds_ts["src/features/graph/domain/getReachableNodeIds.ts"]
+  module_src_features_graph_domain_graphPersistenceConformanceCases_ts["src/features/graph/domain/graphPersistenceConformanceCases.ts"]
   module_src_features_graph_domain_numericGraph_test_ts["src/features/graph/domain/numericGraph.test.ts"]
+  module_src_features_graph_domain_persistence_test_ts["src/features/graph/domain/persistence.test.ts"]
   module_src_features_graph_domain_reverseGraph_ts["src/features/graph/domain/reverseGraph.ts"]
   module_src_features_graph_domain_topologicalSort_ts["src/features/graph/domain/topologicalSort.ts"]
   module_src_features_graph_domain_traversal_test_ts["src/features/graph/domain/traversal.test.ts"]
   module_src_graph_ts["src/graph.ts"]
+  module_src_persistence_ts["src/persistence.ts"]
   module_src_types_graph_ts["src/types/graph.ts"]
+  module_src_types_persistence_ts["src/types/persistence.ts"]
+  export_assertGraphPersistenceOperation["assertGraphPersistenceOperation"]
+  module_src_features_graph_domain_assertGraphPersistenceOperation_ts --> export_assertGraphPersistenceOperation
+  export_assertGraphStorageData["assertGraphStorageData"]
+  module_src_features_graph_domain_assertGraphStorageData_ts --> export_assertGraphStorageData
   export_createGraph["createGraph"]
   module_src_features_graph_domain_createGraph_ts --> export_createGraph
   export_createGraph -.-> export_Graph
@@ -43,11 +54,83 @@ graph LR
   module_src_types_graph_ts --> export_GraphEdge
   export_GraphId["GraphId"]
   module_src_types_graph_ts --> export_GraphId
+  export_GraphJsonObject["GraphJsonObject"]
+  module_src_types_persistence_ts --> export_GraphJsonObject
+  export_GraphJsonValue["GraphJsonValue"]
+  module_src_types_persistence_ts --> export_GraphJsonValue
   export_GraphNode["GraphNode"]
   module_src_types_graph_ts --> export_GraphNode
+  export_GraphPersistenceCapability["GraphPersistenceCapability"]
+  module_src_types_persistence_ts --> export_GraphPersistenceCapability
+  export_GraphPersistenceConformanceCase["GraphPersistenceConformanceCase"]
+  module_src_types_persistence_ts --> export_GraphPersistenceConformanceCase
+  export_graphPersistenceConformanceCases["graphPersistenceConformanceCases"]
+  module_src_features_graph_domain_graphPersistenceConformanceCases_ts --> export_graphPersistenceConformanceCases
+  export_GraphPersistenceLoadSnapshotOperation["GraphPersistenceLoadSnapshotOperation"]
+  module_src_types_persistence_ts --> export_GraphPersistenceLoadSnapshotOperation
+  export_GraphPersistenceMutation["GraphPersistenceMutation"]
+  module_src_types_persistence_ts --> export_GraphPersistenceMutation
+  export_GraphPersistenceMutationOperation["GraphPersistenceMutationOperation"]
+  module_src_types_persistence_ts --> export_GraphPersistenceMutationOperation
+  export_GraphPersistenceMutationOperation -.-> export_GraphPersistenceMutation
+  export_GraphPersistenceMutationResult["GraphPersistenceMutationResult"]
+  module_src_types_persistence_ts --> export_GraphPersistenceMutationResult
+  export_GraphPersistenceNodesOperation["GraphPersistenceNodesOperation"]
+  module_src_types_persistence_ts --> export_GraphPersistenceNodesOperation
+  export_GraphPersistenceNodesResult["GraphPersistenceNodesResult"]
+  module_src_types_persistence_ts --> export_GraphPersistenceNodesResult
+  export_GraphPersistenceNodesResult -.-> export_StoredGraphNode
+  export_GraphPersistenceOperation["GraphPersistenceOperation"]
+  module_src_types_persistence_ts --> export_GraphPersistenceOperation
+  export_GraphPersistencePort["GraphPersistencePort"]
+  module_src_types_persistence_ts --> export_GraphPersistencePort
+  export_GraphPersistencePort -.-> export_GraphPersistenceSession
+  export_GraphPersistenceResult["GraphPersistenceResult"]
+  module_src_types_persistence_ts --> export_GraphPersistenceResult
+  export_GraphPersistenceSession["GraphPersistenceSession"]
+  module_src_types_persistence_ts --> export_GraphPersistenceSession
+  export_GraphPersistenceSession -.-> export_GraphPersistenceCapability
+  export_GraphPersistenceSession -.-> export_GraphPersistenceOperation
+  export_GraphPersistenceSession -.-> export_GraphPersistenceResult
+  export_GraphPersistenceSnapshotResult["GraphPersistenceSnapshotResult"]
+  module_src_types_persistence_ts --> export_GraphPersistenceSnapshotResult
+  export_GraphPersistenceSnapshotResult -.-> export_StoredGraph
+  export_GraphPersistenceStoreSnapshotOperation["GraphPersistenceStoreSnapshotOperation"]
+  module_src_types_persistence_ts --> export_GraphPersistenceStoreSnapshotOperation
+  export_GraphPersistenceStoreSnapshotOperation -.-> export_StoredGraph
+  export_graphPersistenceTraversalLimits["graphPersistenceTraversalLimits"]
+  module_src_features_graph_constants_persistence_ts --> export_graphPersistenceTraversalLimits
+  export_GraphPersistenceTraversalOperation["GraphPersistenceTraversalOperation"]
+  module_src_types_persistence_ts --> export_GraphPersistenceTraversalOperation
+  export_GraphPersistenceTraversalOperation -.-> export_GraphTraversalDirection
+  export_GraphPersistenceTraversalResult["GraphPersistenceTraversalResult"]
+  module_src_types_persistence_ts --> export_GraphPersistenceTraversalResult
+  export_GraphPersistenceTraversalResult -.-> export_StoredGraphEdge
+  export_GraphPersistenceTraversalResult -.-> export_StoredGraphNode
+  export_GraphPersistenceUnsupportedResult["GraphPersistenceUnsupportedResult"]
+  module_src_types_persistence_ts --> export_GraphPersistenceUnsupportedResult
+  export_GraphPersistenceUnsupportedResult -.-> export_GraphPersistenceCapability
+  export_GraphScalar["GraphScalar"]
+  module_src_types_persistence_ts --> export_GraphScalar
+  export_GraphStorageData["GraphStorageData"]
+  module_src_types_persistence_ts --> export_GraphStorageData
+  export_GraphStorageData -.-> export_GraphJsonObject
+  export_GraphStorageData -.-> export_GraphScalar
+  export_GraphTraversalDirection["GraphTraversalDirection"]
+  module_src_types_persistence_ts --> export_GraphTraversalDirection
   export_reverseGraph["reverseGraph"]
   module_src_features_graph_domain_reverseGraph_ts --> export_reverseGraph
   export_reverseGraph -.-> export_Graph
+  export_StoredGraph["StoredGraph"]
+  module_src_types_persistence_ts --> export_StoredGraph
+  export_StoredGraph -.-> export_StoredGraphEdge
+  export_StoredGraph -.-> export_StoredGraphNode
+  export_StoredGraphEdge["StoredGraphEdge"]
+  module_src_types_persistence_ts --> export_StoredGraphEdge
+  export_StoredGraphEdge -.-> export_GraphStorageData
+  export_StoredGraphNode["StoredGraphNode"]
+  module_src_types_persistence_ts --> export_StoredGraphNode
+  export_StoredGraphNode -.-> export_GraphStorageData
   export_topologicalSort["topologicalSort"]
   module_src_features_graph_domain_topologicalSort_ts --> export_topologicalSort
   export_topologicalSort -.-> export_Graph

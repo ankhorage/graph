@@ -1,5 +1,11 @@
 # @ankhorage/graph
 
+## 0.5.0
+
+### Minor Changes
+
+- ab9ee9d: Add immutable complete graph snapshot persistence operations.
+
 ## 0.4.0
 
 ### Minor Changes
